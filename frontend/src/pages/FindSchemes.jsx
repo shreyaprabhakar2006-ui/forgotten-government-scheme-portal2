@@ -1,0 +1,8 @@
+import { useMemo, useState } from 'react'
+import SchemeCard from '../components/SchemeCard'
+import SearchBar from '../components/SearchBar'
+export default function FindSchemes({ schemes, saved, toggleSaved }) {
+ const [query,setQuery]=useState(''); const [occupation,setOccupation]=useState(''); const [state,setState]=useState('')
+ const filtered=useMemo(()=>schemes.filter(s=>(`${s.schemeName} ${s.category} ${s.description}`.toLowerCase().includes(query.toLowerCase()))&&(!occupation||!s.occupations?.length||s.occupations.includes(occupation))&&(!state||!s.states?.length||s.states.includes(state))),[schemes,query,occupation,state])
+ return <section className="section"><span className="eyebrow">SCHEME DISCOVERY</span><h1>Find schemes</h1><p className="muted">Search the catalogue and narrow it by your profile. A match is informational, not an official approval.</p><div className="filter-panel"><SearchBar value={query} onChange={setQuery}/><select value={occupation} onChange={e=>setOccupation(e.target.value)}><option value="">All occupations</option><option>Farmer</option><option>Student</option><option>Woman</option><option>Senior citizen</option><option>Worker</option></select><select value={state} onChange={e=>setState(e.target.value)}><option value="">All states</option><option>Karnataka</option><option>Kerala</option><option>Tamil Nadu</option><option>All India</option></select></div><p className="muted">{filtered.length} scheme(s) found</p><div className="scheme-grid">{filtered.map(s=><SchemeCard key={s._id||s.id} scheme={s} saved={saved.includes(s._id||s.id)} onToggle={toggleSaved}/>)}</div>{!filtered.length&&<p>No schemes found. Try changing your search or filters.</p>}</section>
+}

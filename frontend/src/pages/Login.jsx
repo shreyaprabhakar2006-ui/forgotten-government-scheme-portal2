@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'
+export default function Login(){return <section className="auth-card"><span className="eyebrow">WELCOME BACK</span><h1>Login</h1><form onSubmit={e=>{e.preventDefault();alert('Connect the login form to the backend authentication API.')}}><label>Email<input type="email" required placeholder="you@example.com"/></label><label>Password<input type="password" required placeholder="Enter password"/></label><button className="btn">Login</button></form><p>New here? <Link to="/register">Create an account</Link></p></section>}

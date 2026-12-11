@@ -1,0 +1,1 @@
+export default function Footer() { return <footer className="footer"><div className="container">SchemeSaathi · A student project to help people discover public welfare schemes. Always verify details on official government portals.</div></footer> }

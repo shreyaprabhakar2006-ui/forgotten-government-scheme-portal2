@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'
+export default function Dashboard(){return <section className="section"><span className="eyebrow">YOUR SPACE</span><h1>My dashboard</h1><p className="muted">Your profile and saved scheme discoveries will appear here after account and profile features are connected.</p><div className="dashboard-actions"><Link className="btn" to="/find-schemes">Explore schemes</Link><Link className="btn secondary" to="/saved">View saved schemes</Link></div></section>}

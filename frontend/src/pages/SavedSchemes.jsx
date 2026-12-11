@@ -1,0 +1,2 @@
+import SchemeCard from '../components/SchemeCard'
+export default function SavedSchemes({schemes,saved,toggleSaved}){const list=schemes.filter(s=>saved.includes(s._id||s.id));return <section className="section"><span className="eyebrow">YOUR BOOKMARKS</span><h1>Saved schemes</h1>{list.length?<div className="scheme-grid">{list.map(s=><SchemeCard key={s._id||s.id} scheme={s} saved onToggle={toggleSaved}/>)}</div>:<p className="muted">You have not saved any schemes yet. Browse schemes and select Save.</p>}</section>}
